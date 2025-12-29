@@ -1841,11 +1841,9 @@
         </button>
         </div>
         <div class="navbar-links" id="navbarLinks">
-            <a href="#" data-village-id="1" class="village-link">Kabalsiang</a>
-            <a href="#" data-village-id="2" class="village-link">Benjuring</a>
-            <a href="#" data-village-id="3" class="village-link">Kompane</a>
-            <a href="#" data-village-id="4" class="village-link">Kumul</a>
-            <a href="#" data-village-id="5" class="village-link">Batuley</a>
+            <a href="#" data-village-id="1" class="village-link">Gomarmeti</a>
+            <a href="#" data-village-id="2" class="village-link">Gomarsungai</a>
+            <a href="#" data-village-id="3" class="village-link">Jorang</a>
         </div>
     </nav>
 
@@ -1909,11 +1907,9 @@
                     <label for="villageFilter">Filter Desa:</label>
                     <select id="villageFilter">
                         <option value="all">Semua Desa</option>
-                        <option value="1">Kabalsiang</option>
-                        <option value="2">Benjuring</option>
-                        <option value="3">Kompane</option>
-                        <option value="4">Kumul</option>
-                        <option value="5">Batuley</option>
+                        <option value="1">Gomarmeti</option>
+                        <option value="2">Gomarsungai</option>
+                        <option value="3">Jorang</option>
                     </select>
                 </div>
 
@@ -2066,16 +2062,13 @@ const PkmKabenApp = {
         priorityMarker: null,  // Tambahan untuk marker prioritas
         isLoggedIn: {{ $isLoggedIn ? 'true' : 'false' }} // Status login dari PHP
     },
-    
     // Village data
     villages: [
-        { id: 1, name: 'Kabalsiang', lat: -5.7465, lng: 134.797032 },
-        { id: 2, name: 'Benjuring', lat: -5.7425, lng: 134.800000 },
-        { id: 3, name: 'Kompane', lat: -5.6479, lng: 134.7606431 },
-        { id: 4, name: 'Kumul', lat: -5.7495, lng: 134.795000 },
-        { id: 5, name: 'Batuley', lat: -5.7515, lng: 134.798000 }
+        { id: 1, name: 'Gomarmeti', lat: -6.6209, lng: 134.500385 },
+        { id: 2, name: 'Gomarsungai', lat: -6.56267, lng: 134.489602 },
+        { id: 3, name: 'Jorang', lat: -6.7152, lng: 134.422449 }
     ],
-    
+
     // Objek untuk menyimpan event handlers
     eventHandlers: {},
     
@@ -3117,8 +3110,9 @@ const baseMaps = {
     // Cache data bangunan
     cacheBuildings(buildings) {
         try {
-            localStorage.setItem('pkm_kaben_buildings', JSON.stringify(buildings));
-            localStorage.setItem('pkm_kaben_buildings_timestamp', Date.now().toString());
+            const FACILITY_SLUG = @json(config('facility.slug', 'gomet'));
+            localStorage.setItem(`pkm_${FACILITY_SLUG}_buildings`, JSON.stringify(buildings));
+            localStorage.setItem(`pkm_${FACILITY_SLUG}_buildings_timestamp`, Date.now().toString());
             console.log("Data bangunan disimpan ke cache");
         } catch (error) {
             console.error("Error caching buildings:", error);
@@ -3128,8 +3122,9 @@ const baseMaps = {
     // Ambil data bangunan dari cache
     getCachedBuildings() {
         try {
-            const cachedData = localStorage.getItem('pkm_kaben_buildings');
-            const timestamp = localStorage.getItem('pkm_kaben_buildings_timestamp');
+            const FACILITY_SLUG = @json(config('facility.slug', 'gomet'));
+            const cachedData = localStorage.getItem(`pkm_${FACILITY_SLUG}_buildings`);
+            const timestamp = localStorage.getItem(`pkm_${FACILITY_SLUG}_buildings_timestamp`);
             
             if (!cachedData || !timestamp) return null;
             
@@ -4378,8 +4373,9 @@ PkmKabenApp.isUserLoggedIn = function() {
 // Tambahkan fungsi untuk menghapus cache bangunan
 PkmKabenApp.clearBuildingsCache = function() {
     try {
-        localStorage.removeItem('pkm_kaben_buildings');
-        localStorage.removeItem('pkm_kaben_buildings_timestamp');
+        const FACILITY_SLUG = @json(config('facility.slug', 'gomet'));
+        localStorage.removeItem(`pkm_${FACILITY_SLUG}_buildings`);
+        localStorage.removeItem(`pkm_${FACILITY_SLUG}_buildings_timestamp`);
         console.log("Cache data bangunan berhasil dihapus");
         return true;
     } catch (error) {

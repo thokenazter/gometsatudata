@@ -2,6 +2,7 @@
 
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Http\Exceptions\PostTooLargeException;
 use Illuminate\Foundation\Configuration\Middleware;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -19,5 +20,14 @@ return Application::configure(basePath: dirname(__DIR__))
     })
 
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        $exceptions->render(function (PostTooLargeException $e, $request) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'message' => 'Ukuran data yang diunggah melebihi batas server. Silakan perkecil file atau hubungi admin.',
+                ], 413);
+            }
+            return redirect()->back()
+                ->withInput()
+                ->withErrors(['file' => 'Ukuran data yang diunggah melebihi batas server. Silakan perkecil file atau hubungi admin.']);
+        });
     })->create();

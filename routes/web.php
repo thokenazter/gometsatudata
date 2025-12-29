@@ -418,6 +418,12 @@ use App\Http\Controllers\Admin\BuildingController as AdminBuildingController;
 use App\Http\Controllers\Admin\FamilyController as AdminFamilyController;
 use App\Http\Controllers\Admin\FamilyMemberController as AdminFamilyMemberController;
 use App\Http\Controllers\Admin\MedicalRecordController as AdminMedicalRecordController;
+use App\Http\Controllers\Pegawai\DashboardPegawaiController;
+use App\Http\Controllers\Pegawai\PegawaiController as EmployeesController;
+use App\Http\Controllers\Pegawai\PegawaiDokumenController as EmployeeDocumentsController;
+use App\Http\Controllers\Pegawai\SuratTugasController as EmployeeSuratTugasController;
+use App\Http\Controllers\Pegawai\SuratArchiveController as EmployeeSuratArchiveController;
+use App\Http\Controllers\Pegawai\SuratController as EmployeeSuratController;
 
 // NOTE: gunakan prefix 'panel' untuk menghindari tabrakan dengan Filament '/admin' saat transisi
 Route::prefix('panel')
@@ -486,4 +492,53 @@ Route::prefix('panel')
         Route::post('/medical-records/{medicalRecord}/take', [AdminMedicalRecordController::class, 'take'])->name('medical-records.take');
         Route::post('/medical-records/{medicalRecord}/complete', [AdminMedicalRecordController::class, 'completeStage'])->name('medical-records.complete');
         Route::get('/medical-records/export', [AdminMedicalRecordController::class, 'export'])->name('medical-records.export');
+
+        // Medical Records Analytics (Admin)
+        Route::get('/medical-records/analytics', [AdminMedicalRecordController::class, 'analytics'])->name('medical-records.analytics');
+        Route::get('/medical-records/analytics/data', [AdminMedicalRecordController::class, 'analyticsData'])->name('medical-records.analytics-data');
+    });
+
+// =============================
+// Dashboard Pegawai (Custom)
+// =============================
+Route::prefix('pegawai')
+    ->name('pegawai.')
+    ->middleware(['auth', 'role:super_admin|pegawai'])
+    ->group(function () {
+        // Dashboard utama pegawai
+        Route::get('/', [DashboardPegawaiController::class, 'index'])->name('dashboard');
+
+        // CRUD Pegawai (Non-Filament)
+        Route::get('/employees', [EmployeesController::class, 'index'])->name('employees.index');
+        Route::get('/employees/create', [EmployeesController::class, 'create'])->name('employees.create');
+        Route::post('/employees', [EmployeesController::class, 'store'])->name('employees.store');
+        Route::get('/employees/{employee}/edit', [EmployeesController::class, 'edit'])->name('employees.edit');
+        Route::put('/employees/{employee}', [EmployeesController::class, 'update'])->name('employees.update');
+        Route::delete('/employees/{employee}', [EmployeesController::class, 'destroy'])->name('employees.destroy');
+
+        // Dokumen Pegawai
+        Route::get('/employees/{employee}/documents', [EmployeeDocumentsController::class, 'index'])->name('employees.documents.index');
+        Route::get('/employees/{employee}/documents/create', [EmployeeDocumentsController::class, 'create'])->name('employees.documents.create');
+        Route::post('/employees/{employee}/documents', [EmployeeDocumentsController::class, 'store'])->name('employees.documents.store');
+        Route::get('/employees/{employee}/documents/{document}/edit', [EmployeeDocumentsController::class, 'edit'])->name('employees.documents.edit');
+        Route::put('/employees/{employee}/documents/{document}', [EmployeeDocumentsController::class, 'update'])->name('employees.documents.update');
+        Route::delete('/employees/{employee}/documents/{document}', [EmployeeDocumentsController::class, 'destroy'])->name('employees.documents.destroy');
+
+        // Surat Tugas (generator)
+        Route::get('/employees/{employee}/surat-tugas/create', [EmployeeSuratTugasController::class, 'create'])->name('employees.surat-tugas.create');
+        Route::post('/employees/{employee}/surat-tugas', [EmployeeSuratTugasController::class, 'store'])->name('employees.surat-tugas.store');
+
+        // E‑Arsip Surat
+        Route::get('/surat-arsip', [EmployeeSuratArchiveController::class, 'index'])->name('surat-arsip.index');
+        Route::get('/surat-arsip/upload', [EmployeeSuratArchiveController::class, 'create'])->name('surat-arsip.create');
+        Route::post('/surat-arsip/upload', [EmployeeSuratArchiveController::class, 'store'])->name('surat-arsip.store');
+        Route::get('/surat-arsip/{archive}/download', [EmployeeSuratArchiveController::class, 'download'])->name('surat-arsip.download');
+        Route::get('/surat-arsip/{archive}/edit', [EmployeeSuratArchiveController::class, 'edit'])->name('surat-arsip.edit');
+        Route::put('/surat-arsip/{archive}', [EmployeeSuratArchiveController::class, 'update'])->name('surat-arsip.update');
+        Route::delete('/surat-arsip/{archive}', [EmployeeSuratArchiveController::class, 'destroy'])->name('surat-arsip.destroy');
+        // PDF routes removed per request
+
+        // Pembuatan Surat (umum)
+        Route::get('/surat/tugas/create', [EmployeeSuratController::class, 'createTugas'])->name('surat.tugas.create');
+        Route::post('/surat/tugas', [EmployeeSuratController::class, 'storeTugas'])->name('surat.tugas.store');
     });

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PKM Kaben - Satu Data</title>
+    <title>{{ str_replace('|', '', config('app.name')) }}</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -17,7 +17,7 @@
     <div class="relative bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900 overflow-hidden mt-12 py-12 px-4 sm:px-6 lg:px-8 rounded-b-3xl shadow-xl">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12 animate-fade-in" style="animation-delay: 0ms;">
-                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight counter-animate" data-target="PKM Kaben - Satu Data">PKM Kaben - Satu Data</h1>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight counter-animate" data-target="PKM Kaben - Satu Data">PKM Gomarmeti - Satu Data</h1>
                 <p class="mt-4 max-w-3xl mx-auto text-base text-blue-200 sm:text-lg md:text-xl">
                     Sistem Informasi Pendataan Wilayah Kerja Puskesmas yang Interaktif dan Terintegrasi
                 </p>
@@ -41,7 +41,7 @@
                 Tentang Aplikasi
             </h2>
             <div class="prose prose-lg text-gray-600 max-w-none">
-                <p class="bg-gradient-to-r from-blue-900 to-indigo-900 bg-clip-text text-transparent text-lg font-medium leading-relaxed text-justify">PKM Kaben - Satu Data adalah platform digital yang di buat dan dikembangkan oleh Admin Puskesmas untuk memudahkan pendataan dan monitoring kesehatan masyarakat di wilayah kerja Puskesmas Kaben. Aplikasi ini mengintegrasikan berbagai data kesehatan masyarakat untuk memberikan gambaran yang komprehensif tentang kondisi kesehatan di wilayah tersebut.</p>
+                <p class="bg-gradient-to-r from-blue-900 to-indigo-900 bg-clip-text text-transparent text-lg font-medium leading-relaxed text-justify">PKM Gomarmeti - Satu Data adalah platform digital yang di buat dan dikembangkan oleh Beta Development untuk memudahkan pendataan dan monitoring kesehatan masyarakat di wilayah kerja Puskesmas. Aplikasi ini mengintegrasikan berbagai data kesehatan masyarakat untuk memberikan gambaran yang komprehensif tentang kondisi kesehatan di wilayah tersebut.</p>
             </div>
         </div>
 

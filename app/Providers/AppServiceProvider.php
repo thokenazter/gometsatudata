@@ -4,6 +4,9 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use App\Models\FamilyMember;
+use App\Models\Family;
+use App\Models\Building;
+use App\Services\DashboardStatsCache;
 use App\Observers\FamilyMemberObserver;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Auth;
@@ -30,6 +33,13 @@ class AppServiceProvider extends ServiceProvider
     {
         // Mendaftarkan observer untuk model FamilyMember
         FamilyMember::observe(FamilyMemberObserver::class);
+
+        // Invalidate dashboard stats cache when core data changes
+        foreach ([Building::class, Family::class, FamilyMember::class] as $model) {
+            $model::created(function () { DashboardStatsCache::bump(); });
+            $model::updated(function () { DashboardStatsCache::bump(); });
+            $model::deleted(function () { DashboardStatsCache::bump(); });
+        }
 
         View::composer('*', function ($view) {
             $view->with('shouldBlurData', !Auth::check());

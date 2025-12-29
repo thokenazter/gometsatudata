@@ -487,7 +487,8 @@ class AnalysisController extends Controller
 
         // Buat file CSV
         $headers = array_keys($csvData[0]);
-        $fileName = 'pkm_kaben_untuk_mymaps.csv';
+        $facilitySlug = config('facility.slug', 'gomet');
+        $fileName = 'pkm_' . $facilitySlug . '_untuk_mymaps.csv';
 
         $output = fopen('php://temp', 'r+');
 

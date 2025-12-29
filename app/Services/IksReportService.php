@@ -39,6 +39,9 @@ class IksReportService
                 ->where('buildings.village_id', $village->id)
                 ->avg('family_health_indices.iks_value');
 
+            // Null-safe: jika AVG mengembalikan null, jadikan 0.0
+            $avgIks = (float) ($avgIks ?? 0);
+
             // Hitung jumlah keluarga berdasarkan status kesehatan
             $healthStatusCount = DB::table('family_health_indices')
                 ->join('families', 'family_health_indices.family_id', '=', 'families.id')
@@ -145,8 +148,8 @@ class IksReportService
         // Hitung total keluarga yang sudah dihitung IKS
         $totalFamilies = FamilyHealthIndex::count();
 
-        // Hitung rata-rata IKS keseluruhan
-        $avgIks = FamilyHealthIndex::avg('iks_value');
+        // Hitung rata-rata IKS keseluruhan (null-safe)
+        $avgIks = (float) (FamilyHealthIndex::avg('iks_value') ?? 0);
 
         // Hitung jumlah keluarga per status kesehatan
         $healthStatusCount = FamilyHealthIndex::select(

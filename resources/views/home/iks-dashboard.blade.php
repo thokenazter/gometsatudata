@@ -1,8 +1,8 @@
 <div class="bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900 text-white py-16 px-4 sm:px-6 lg:px-8 rounded-3xl shadow-xl mb-10">
     <div class="max-w-7xl mx-auto">
         <div class="text-center mb-12 lg:my-auto animate-fade-in" style="animation-delay: 0ms;">
-            <h2 class="text-3xl md:text-4xl font-bold mb-4">Puskesmas Kaben - Satu Data</h2>
-            <p class="text-blue-200 max-w-3xl pb-4 mx-auto">Dashboard Capaian Indeks Keluarga Sehat di Wilayah Kerja Puskesmas Kabalsiang Benjuring</p>
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Puskesmas Gomarmeti - Satu Data</h2>
+            <p class="text-blue-200 max-w-3xl pb-4 mx-auto">Dashboard Capaian Indeks Keluarga Sehat di Wilayah Kerja Puskesmas Gomarmeti</p>
         </div>
         
         @php

@@ -184,13 +184,19 @@
             <div class="flex items-start justify-between">
                 <div class="flex items-center">
                     <div class="w-12 h-12 mr-3 flex items-center justify-center">
-                        <img src="{{ asset('images/logo.png') }}" alt="Logo Puskesmas" class="w-12 h-12 object-contain">
+                        <img src="{{ asset(config('facility.logo_path')) }}" alt="Logo Puskesmas" class="w-12 h-12 object-contain">
                     </div>
                     <div>
-                        <h1 class="text-xl font-bold text-blue-900 leading-tight">PUSKESMAS RAWAT INAP</h1>
-                        <h2 class="text-base font-semibold text-blue-700 mb-0.5">KABALSIANG BENJURING</h2>
-                        <p class="text-xs text-gray-600">Desa Benjuring, Kec. Aru Utara Timur Batuley</p>
-                        <p class="text-xs text-gray-600">Email: kaben032023@gmail.com</p>
+                        <h1 class="text-xl font-bold text-blue-900 leading-tight">{{ config('facility.header_title_1') }}</h1>
+                        @if(config('facility.header_title_2'))
+                            <h2 class="text-base font-semibold text-blue-700 mb-0.5">{{ config('facility.header_title_2') }}</h2>
+                        @endif
+                        @if(config('facility.address'))
+                            <p class="text-xs text-gray-600">{{ config('facility.address') }}</p>
+                        @endif
+                        @if(config('facility.email'))
+                            <p class="text-xs text-gray-600">Email: {{ config('facility.email') }}</p>
+                        @endif
                     </div>
                 </div>
                 <div class="text-right text-sm text-gray-600">

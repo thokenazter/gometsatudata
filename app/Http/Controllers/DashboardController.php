@@ -22,7 +22,8 @@ class DashboardController extends Controller
         $sanitationFilter = $request->input('sanitation_filter');
 
         // Cache key berdasarkan filter untuk data statistik
-        $cacheKey = "dashboard.stats.{$villageId}.{$educationLevel}.{$healthIssue}.{$sanitationFilter}";
+        $cacheVersion = \App\Services\DashboardStatsCache::version();
+        $cacheKey = "dashboard.stats.v{$cacheVersion}.{$villageId}.{$educationLevel}.{$healthIssue}.{$sanitationFilter}";
 
         // Ambil data statistik dari cache jika ada, atau hitung jika tidak ada
         $stats = Cache::remember($cacheKey, now()->addMinutes(60), function () use ($villageId, $educationLevel, $healthIssue, $sanitationFilter) {

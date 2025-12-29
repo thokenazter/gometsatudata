@@ -16,6 +16,19 @@ class Village extends Model
         'province'
     ];
 
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function (Village $village) {
+            // Otomatis set nomor urut desa jika belum diisi
+            if (empty($village->sequence_number)) {
+                $max = static::max('sequence_number');
+                $village->sequence_number = (int) ($max ?? 0) + 1;
+            }
+        });
+    }
+
     public function buildings(): HasMany
     {
         return $this->hasMany(Building::class);

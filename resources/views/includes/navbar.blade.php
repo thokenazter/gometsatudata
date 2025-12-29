@@ -13,9 +13,16 @@
             <div class="flex items-center">
                 <div class="flex-shrink-0 flex items-center">
                     <a href="/dashboard" class="flex items-center gap-3">
-                        <img src="{{ asset('images/iconsatudata.PNG') }}" alt="Kaben Satu Data" class="hidden sm:block h-10 w-10 rounded-lg object-cover animate-spin" style="animation-duration: 8s;">
+                        <img src="{{ asset('images/iconsatudata.PNG') }}" alt="{{ config('app.name') }}" class="hidden sm:block h-10 w-10 rounded-lg object-cover animate-spin" style="animation-duration: 8s;">
+                        @php
+                            // APP_NAME can be defined like "Gomet|SatuData" to style suffix
+                            $appName = config('app.name');
+                            $parts = is_string($appName) ? explode('|', $appName) : [$appName];
+                            $brandPrefix = $parts[0] ?? $appName;
+                            $brandSuffix = $parts[1] ?? 'SatuData';
+                        @endphp
                         <span class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent transition-all duration-300 hover:from-indigo-600 hover:to-blue-600">
-                            Kaben<span class="text-orange-500">SatuData</span>
+                            {{ $brandPrefix }}<span class="text-orange-500">{{ $brandSuffix }}</span>
                         </span>
                     </a>
                 </div>

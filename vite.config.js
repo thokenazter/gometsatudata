@@ -14,7 +14,7 @@ export default defineConfig({
             registerType: 'autoUpdate',
             includeAssets: ['images/icon-192x192.png', 'images/icon-512x512.png', 'offline.html'],
             manifest: {
-                name: 'PIS-PK Kaben',
+                name: 'PIS-PK Gomet',
                 short_name: 'PIS-PK',
                 description: 'Aplikasi Program Indonesia Sehat dengan Pendekatan Keluarga',
                 start_url: '/',
